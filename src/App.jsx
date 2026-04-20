@@ -57,13 +57,13 @@ const content = {
     },
     ui: {
       softwareUsed: "Software used:",
-      softwareCampaign: "Software used in campaign:",
+      softwareCampaign: "Software used:",
       pendingMaterial: "Visual Material Pending",
       docInProcess: "Document in progress",
       docNoLink: "The Google Drive link for this document has not been attached yet.",
       emptySection: "Section without projects",
       emptySub: "No projects added to this subcategory yet.",
-      academicEducation: "Academic Education",
+      academicEducation: "Professional Education",
       coursesCerts: "Courses & Certifications",
       portfolioSubtitle: "Select one of my specialty areas to explore the projects, strategies, and developments I have carried out.",
       portfolioSubSubtitle: "Select one of the specific brands or areas to view the work done.",
@@ -247,13 +247,13 @@ const content = {
     },
     ui: {
       softwareUsed: "Software utilizado:",
-      softwareCampaign: "Software utilizado en la campaña:",
+      softwareCampaign: "Software usado:",
       pendingMaterial: "Material Visual Pendiente",
       docInProcess: "Documento en proceso",
       docNoLink: "El enlace de Google Drive para este documento aún no ha sido vinculado.",
       emptySection: "Sección sin proyectos",
       emptySub: "No hay proyectos agregados en esta subcategoría aún.",
-      academicEducation: "Educación Académica",
+      academicEducation: "Educación Profesional",
       coursesCerts: "Cursos & Certificaciones",
       portfolioSubtitle: "Selecciona una de mis áreas de especialidad para explorar los proyectos, estrategias y desarrollos que he llevado a cabo.",
       portfolioSubSubtitle: "Selecciona una de las marcas o rubros específicos para ver el trabajo realizado.",
@@ -574,7 +574,7 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
         <NavCard 
           title={t.nav.portfolio} 
-          subtitle="Proyectos XR, Web & Diseño"
+          subtitle={t.nav.home === "Home" ? "XR, Web & Design Projects" : "Proyectos XR, Web & Diseño"}
           icon={MonitorPlay}
           color="from-cyan-500/20 to-blue-500/20"
           borderColor="hover:border-cyan-400/50"
@@ -583,7 +583,7 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
         />
         <NavCard 
           title={t.nav.experience} 
-          subtitle="Trayectoria y logros"
+          subtitle={t.nav.home === "Home" ? "Trajectory and achievements" : "Trayectoria y logros"}
           icon={Briefcase}
           color="from-indigo-500/20 to-purple-500/20"
           borderColor="hover:border-indigo-400/50"
@@ -592,7 +592,7 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
         />
         <NavCard 
           title={t.nav.education} 
-          subtitle="Educación y certificaciones"
+          subtitle={t.nav.home === "Home" ? "Education and certifications" : "Educación y certificaciones"}
           icon={GraduationCap}
           color="from-emerald-500/20 to-teal-500/20"
           borderColor="hover:border-emerald-400/50"
