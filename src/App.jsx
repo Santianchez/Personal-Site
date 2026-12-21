@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   MonitorPlay, Briefcase, GraduationCap, Code, Layers, 
   User, Cpu, Globe, Mail, Phone, ArrowLeft, 
-  ExternalLink, ChevronRight, Sparkles, Box, Menu, X,
+  ExternalLink, ChevronRight, MessageSquare, Sparkles, Box, Menu, X,
   PenTool, Users, CheckCircle2,
   Calendar, MapPin, Palette, Video, Film, Gamepad2, PlayCircle, Headphones,
   Tv, Languages
@@ -15,14 +15,6 @@ const WhatsAppIcon = ({ className }) => (
   </svg>
   );
 
-  const InstagramIcon = ({ className }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-  </svg>
-);
-
 const LinkedinIcon = ({ className }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
@@ -34,24 +26,23 @@ const LinkedinIcon = ({ className }) => (
 // --- DICCIONARIO BILINGÜE Y BASE DE DATOS COMPLETA ---
 const content = {
   en: {
-    nav: { home: "Home", portfolio: "Portfolio", experience: "Experience", education: "Education" },
+    nav: { home: "Home", portfolio: "Portfolio", experience: "Experience & Journey", education: "Education" },
     hero: {
       greeting: "Hello, I'm",
-      portfolioBadge: "2026 Portfolio",
-      expertIn: "Expert in:",
-      moreAboutMe: "A bit more about me"
+      portfolioBadge: "Professional portfolio",
+      expertIn: "Focus areas:",
+      moreAboutMe: "Leadership and community"
     },
     buttons: {
       whatsapp: "WhatsApp",
       email: "Email",
       copied: "Copied!",
       linkedin: "LinkedIn",
-      instagram: "Instagram",
       backToHome: "Back to Home",
       backTo: "Back to",
       explore: "Explore",
       viewProjects: "View projects",
-      viewFunctionLetter: "View function letter",
+      viewFunctionLetter: "View certificate of services",
       viewDiploma: "View diploma",
       viewCertificate: "View certificate"
     },
@@ -68,77 +59,154 @@ const content = {
       portfolioSubtitle: "Select one of my specialty areas to explore the projects, strategies, and developments I have carried out.",
       portfolioSubSubtitle: "Select one of the specific brands or areas to view the work done.",
       footerText: "© 2026 Santiago Mejía Sánchez.",
-      designerRole: "Experience Designer",
+      designerRole: "Interactive Designer",
       integralProfile: "Comprehensive Professional Profile",
-      integralDesc: "A detailed breakdown of my technical knowledge, software proficiency, strategic management, and human skills."
+      integralDesc: "What I know, the tools I use and the skills I bring to strategy, digital transformation and AI projects.",
+      academicTag: "Academic project",
+      navPortfolioSub: "Strategy, AI, XR, web and design projects",
+      navExperienceSub: "Trajectory and achievements",
+      navEducationSub: "Education and certifications"
     },
     profileData: {
       profileImage: "/img/Foto.png", 
       name: "Santiago Mejía Sánchez",
-      title: "Digital Experiences Architect",
+      title: "Strategy, Digital Transformation & AI",
       contact: { whatsapp: "+57 3157898089", email: "santianchez20@gmail.com", linkedin: "Santiago Mejía Sánchez" },
-      about: "Professional focused on connecting business vision with the end user through interactive 360° solutions. Passionate about transforming ideas into products with human, technological, and commercial impact.",
-      moreAboutMe: "I am an active and helpful young professional. I am part of the María Luisa de Moreno International Foundation (FIMLM), where I integrate the team responsible for the creative process and audiovisual content development for social media, working transversally with all creation teams from content planning and production to editing and review of the final material, strongly implementing Artificial Intelligence developments. Additionally, I work as a teacher in the free virtual campus provided by the foundation internationally.",
+      about: "Interactive Designer and Human Resources Technician focused on strategy and digital transformation. I connect business vision with the needs of users and members, and turn it into AI-powered solutions that improve operations and decision-making.",
+      moreAboutMe: "My leadership started before my career. I worked in sales from age 15, and in 2020, as elected student representative (personero) of the Rosalía Suárez school, I represented the student leaders of Medellín at the inauguration ceremony with the City Hall and organized donations of technology equipment and food for students during the pandemic, which earned me recognition from the student leaders network of District 16. I am still active in public life: in 2025 I ran for Medellín's Municipal Youth Council with the MIRA Party, and I volunteer at the María Luisa de Moreno International Foundation (FIMLM), where I support audiovisual production and taught at its virtual campus.",
       highlights: [
-        "Design of immersive experiences (XR, apps, web).",
-        "Project leadership with agile methodologies and coordination of large teams.",
-        "Technical development of diverse digital products.",
-        "Digital content strategy: multimedia and transmedia production."
+        "Strategic planning and market analysis.",
+        "Digital transformation and AI applied to processes.",
+        "Team leadership and agile project management.",
+        "Service and experience design for users and members."
       ],
       skillsGrouped: [
         {
-          title: "Technological and Interactive Development", icon: Code, knowledgeLabel: "Knowledge",
-          knowledge: ["Web development", "UX/UI", "Object-oriented programming", "Virtual universes", "XR Projects"],
-          toolsLabel: "Tools & Software", tools: ["Visual Studio", "Node.js", "Git", "Antigravity", "Unity", "Spatial", "XR Interaction toolkit"]
+          title: "Strategy and Management", icon: Briefcase, knowledgeLabel: "Knowledge",
+          knowledge: ["Strategic planning (SWOT, PESTEL)", "Market analysis and segmentation", "Business model evaluation", "Agile project management", "Service and experience design", "Event planning"],
+          toolsLabel: "Methods & Tools", tools: ["Scrum", "Design Thinking", "Design Sprint", "Content production calendar", "Trello"]
         },
         {
-          title: "Design, Audiovisual and 3D Creation", icon: PenTool, knowledgeLabel: "Knowledge",
-          knowledge: ["Graphic development", "Audiovisual production", "Sound design", "Multimedia editing", "3D Modeling and animation"],
-          toolsLabel: "Tools & Software", tools: ["Adobe Suite", "Affinity Suite", "Canva", "CapCut", "Bandlab", "AutoDesk Maya"]
+          title: "AI and Automation", icon: Cpu, knowledgeLabel: "Knowledge",
+          knowledge: ["AI-powered hyperautomation", "AI assistants and agents", "Prompt engineering", "Digital transformation", "Process analysis"],
+          toolsLabel: "Tools & Software", tools: ["Zoho One (CRM, Creator, Desk, SalesIQ and more)", "Google Workspace and Apps Script", "Gemini, ChatGPT and Claude (Advanced)", "Antigravity, Google AI Studio and Google Stitch", "Gemini Notebook, Google Flow and Google Flow Music"]
         },
         {
-          title: "Business Management and Strategy", icon: Briefcase, knowledgeLabel: "Knowledge",
-          knowledge: ["Digital strategist", "Digital transformation", "Business models", "Project management", "Design Thinking", "Design Sprint"],
-          toolsLabel: "Tools & Software", tools: ["Zoho One (Advanced)", "Google Workspace", "Gemini (Expert)", "Trello"]
+          title: "Design, Development and Multimedia", icon: Code, knowledgeLabel: "Knowledge",
+          knowledge: ["UX/UI", "Web development (front-end)", "Object-oriented programming", "XR projects and virtual worlds", "Audiovisual and graphic production", "3D modeling and animation"],
+          toolsLabel: "Tools & Software", tools: ["Visual Studio, Node.js and Git", "Unity, Spatial and XR Interaction Toolkit", "Adobe Suite and Affinity Suite", "Canva, CapCut and BandLab", "Autodesk Maya"]
         },
         {
-          title: "Other Knowledge", icon: Globe, knowledgeLabel: "Skills",
-          knowledge: ["Leadership, empathy and mediation", "Analytical vision and adaptability", "Growth mindset", "Assertive communication", "Problem solving", "Creativity"],
+          title: "Skills and Languages", icon: Globe, knowledgeLabel: "Skills",
+          knowledge: ["Team leadership and development", "Strategic thinking and analysis", "Project planning and management", "Assertive communication and relationship building", "Training and coaching", "Adaptability and growth mindset"],
           toolsLabel: "Languages", tools: ["Spanish (Native)", "English (B1 / Oxford)", "Colombian Sign Language (Intermediate)"]
         }
       ],
       experience: [
         {
-          company: "Fenalco Antioquia", period: "January 2026 - July 2026", role: "Digital Services Assistant",
-          description: "Lead the comprehensive digital transformation and strategic artificial intelligence adoption process throughout the federation, providing cross-sectional support to all areas and businesses. Created and developed specialized AI gems and agents for different roles and departments, while actively collaborating in internal technological and operational solutions using the Zoho One suite."
+          tag: "Employment", company: "Fenalco Antioquia · Technology Department", period: "July 2026 - Present", role: "Digital Transformation & AI Analyst",
+          description: [
+            "Designed and built the AI system that produces the weekly GEFFA Floriculture Bulletin for the Eastern Antioquia office. It revived a discontinued publication, with automated fact-checking and human review, at no outsourcing cost.",
+            "Segmented the market for Factible: classified about 540 ISIC (CIIU) codes by market line and organized more than 1 million records from Colombia's business registry (RUES) for the commercial strategy.",
+            "Built a strategic management app in Zoho Creator that digitizes the federation's context analysis (SWOT, PESTEL, strategies and stakeholders).",
+            "Produced with AI the promotional video for Corre la Voz, the members' referral initiative.",
+            "Train and coach the federation's departments and businesses on using AI."
+          ]
         },
         {
-          company: "Bitway Group / ZIU University", period: "April 2024 - November 2025", role: "Project Lead / Growth Marketing",
-          description: "Lead project development: planning and management of online events, generating convertible leads; growth marketing strategy and analysis for 5 brands; and direction of digital marketing teams for 3 brands, significantly improving audiovisual quality and video engagement.",
-          actionButton: { text: "View function letter", link: "/docs/Bitway.pdf" }
+          tag: "Volunteering", company: "María Luisa de Moreno International Foundation (FIMLM)", period: "March 2026 - Present", role: "Audiovisual production volunteer and teacher",
+          description: [
+            "Part of the team behind the creative process and audiovisual content for social media, from planning to editing, supported by artificial intelligence.",
+            "Taught at the foundation's free virtual campus in the second half of 2026."
+          ]
         },
         {
-          company: "Freelance", period: "June 2022 - Present", role: "Digital Strategy and Transformation Consultant",
-          description: "Consulting, advisory, and business model evaluation for a diverse portfolio of clients in Real Estate, Political Parties, Underwear, and Content Creation sectors. Led digital transformation and brand strategy projects for a Regulatory Affairs firm (INVIMA/LATAM registrations), optimizing internal workflows and improving positioning through immersive projects."
+          tag: "Professional internship", company: "Fenalco Antioquia", period: "January 2026 - July 2026", role: "Digital Services Assistant (Intern, EAFIT agreement)",
+          description: [
+            "Built Procrédito's support chatbot in Zoho SalesIQ, still in use on its website, WhatsApp line and companies portal. It serves citizens and companies and captures the details of companies that are not yet clients and adds them to the CRM's prospects database.",
+            "Delivered two general AI training sessions for staff and coached the Legal and Human Resources teams.",
+            "Identified, with the Eastern Antioquia office, the need behind the Floriculture Bulletin, and identified operational processes to automate at Procrédito.",
+            "Built the first version of the strategic management app in Zoho Creator."
+          ]
         },
         {
-          company: "Partido MIRA", period: "June 2023 - October 2023", role: "Digital Campaign Strategist",
-          description: "Develop and produce the JAL territorial campaign strategy focused on social media, creating high-quality content and increasing follower growth."
+          tag: "Civic leadership", company: "MIRA Party · Medellín", period: "2025", role: "Candidate for the Municipal Youth Council",
+          description: [
+            "We organized 4 campaign events; I estimated and allocated their resources.",
+            "After the campaign, I led one more event in my district as an active political leader."
+          ]
+        },
+        {
+          tag: "Talent immersion", company: "Forjas Bolívar · Talento EAFIT", period: "May 2024 - March 2025", role: "Web development talent immersion",
+          description: [
+            "400-hour program run by EAFIT University with Forjas Bolívar.",
+            "Improved the company's website and gathered the requirements for a digital initiative."
+          ],
+          actionButton: { text: "View certificate", link: "/docs/FB.pdf" }
+        },
+        {
+          tag: "Employment · part-time", company: "Zion International University – Bitway", period: "April 2024 - November 2025", role: "Digital Marketing Team Lead",
+          description: [
+            "As project manager, led the coordinators and production teams of three brands: ZIU, Zion TV and Iván Moreno's personal brand.",
+            "Conducted market analysis and proposed business, product and digital marketing strategies for five brands.",
+            "Designed and implemented a new content calendar to organize the team's production.",
+            "Planned virtual events: schedule, timing and speakers."
+          ],
+          actionButton: { text: "View certificate of services", link: "/docs/Bitway.pdf" }
+        },
+        {
+          tag: "Volunteering", company: "MIRA Party · Medellín", period: "June 2023 - October 2023", role: "Digital strategy volunteer",
+          description: [
+            "Developed and produced the social media strategy for a Local Administrative Board (JAL) campaign."
+          ]
+        },
+        {
+          tag: "Independent", company: "Independent Consultant", period: "June 2022 - Present", role: "Digital Strategy and Business",
+          description: [
+            "AI tutor for EAFIT University in Medellín City Hall's Estud-IA program (since December 2026).",
+            "Digital transformation assessment and roadmap for RyC Representaciones (2025).",
+            "Audiovisual production for the Libre Bra relaunch at Expo Belleza 2025.",
+            "Visual identity for a Coltebienes real estate project (2024)."
+          ]
+        },
+        {
+          tag: "Student leadership", company: "Rosalía Suárez School · Medellín", period: "2020", role: "Elected Student Representative (Personero)",
+          description: [
+            "Represented the city's student leaders with the speech at the inauguration ceremony with Medellín City Hall.",
+            "During the pandemic, organized a donation drive for technology equipment and food for students in need.",
+            "Received recognition from the student leaders network of District 16."
+          ]
+        },
+        {
+          tag: "First job", company: "Perfumería Trivia", period: "2017 - 2019", role: "Sales associate",
+          description: [
+            "Customer service and direct sales on weekends and during the holiday season."
+          ]
         }
       ],
       education: [
-        { institution: "Universidad EAFIT", period: "July 2021 - Present", degree: "Interactive Design (9 semesters)", type: "formal", link: "", note: "Internship in progress until July 21st to obtain the undergraduate diploma." },
+        { institution: "Universidad EAFIT", period: "July 2021 - December 2026", degree: "B.A. in Interactive Design", emphasis: "Emphasis in Service and Experience Design", type: "formal", link: "/docs/DiplomaEAFIT.pdf" },
         { institution: "SENA", period: "March 2019 - May 2021", degree: "Human Resources Technician", type: "formal", link: "/docs/Tecnica.pdf" },
-        { institution: "CEPLEM", period: "2025", degree: "Applied Artificial Intelligence Course", type: "complementary", link: "/docs/IACeplem.pdf" },
-        { institution: "Forjas Bolívar", period: "2024 - 2025", degree: "Web Development Internship", type: "complementary", link: "/docs/FB.pdf" },
-        { institution: "MinTIC", period: "2024", degree: "Artificial Intelligence Training", type: "complementary", link: "/docs/MintTIC.pdf" },
-        { institution: "FIMLM", period: "2020", degree: "Entrepreneurial Awakening Course", type: "complementary", link: "/docs/DespertarE.pdf" }
+        { institution: "CEPLEM", period: "2025", degree: "Basic Fundamentals of Applied Artificial Intelligence", type: "complementary", link: "/docs/IACeplem.pdf" },
+        { institution: "Forjas Bolívar · Talento EAFIT", period: "2024 - 2025", degree: "Talent immersion, 400 hours (web development)", type: "complementary", link: "/docs/FB.pdf" },
+        { institution: "MinTIC · Universidad Distrital", period: "2024", degree: "Artificial Intelligence Training (50 hours)", type: "complementary", link: "/docs/MintTIC.pdf" },
+        { institution: "FIMLM", period: "2024", degree: "Entrepreneurial Awakening Course (150 hours)", type: "complementary", link: "/docs/DespertarE.pdf" }
       ],
       portfolioCategories: [
         {
+          id: "estrategia-ia", title: "Strategy, AI and Automation", icon: Cpu,
+          projects: [
+            { title: "GEFFA Floriculture Bulletin", mediaType: "image", mediaUrl: "/img/boletin-geffa.jpg", mediaTop: true, links: [{ text: "Bulletin Oct 19, 2026", url: "/docs/BoletinGEFFA-2026-10-19.pdf" }, { text: "Bulletin Oct 26, 2026", url: "/docs/BoletinGEFFA-2026-10-26.pdf" }], description: "AI system that produces a weekly market intelligence bulletin for Fenalco Antioquia and the Group of Flower Exporters and Associated Growers (GEFFA). It collects and filters the sector's news, checks the facts against their sources and leaves the bulletin ready for human review. It revived a publication that had been suspended for lack of budget.", software: ["Google Apps Script", "Google Sheets", "Google Alerts", "Gemini"] },
+            { title: "Corre la Voz video", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/1z2eFfTn39U5CetkjfS4PQHXAYiSk4xv0/preview", description: "2.5-minute promotional video made entirely with AI for Corre la Voz, Fenalco Antioquia's referral initiative for members of its businesses. I was in charge of the strategy, script and production.", software: ["Generative AI"] },
+            { title: "Strategic management app", mediaType: "text", icon: Briefcase, description: "Zoho Creator app that digitizes Fenalco Antioquia's internal and external context analysis: SWOT, PESTEL, strategic guidelines, prioritized strategies with follow-up, and stakeholders. It automates records and change control. Completed and pending rollout.", software: ["Zoho Creator"] },
+            { title: "Procrédito support chatbot", mediaType: "text", icon: MessageSquare, description: "Support chatbot, still in use, for Procrédito, a Fenalco Antioquia business. It answers citizens and companies on the website, the WhatsApp line and the companies portal. When a company is not yet a client, it captures its details and adds them to the CRM's prospects database so the commercial team can follow up.", software: ["Zoho SalesIQ", "Zoho CRM"] },
+            { title: "Market segmentation – Factible", mediaType: "text", icon: Layers, description: "Classification of about 540 ISIC (CIIU) codes into the business's market lines and sub-lines, and organization of more than 1 million records from Colombia's business registry (RUES) to guide the commercial strategy.", software: [] }
+          ]
+        },
+        {
           id: "diseno-grafico", title: "Graphic Design", icon: Palette,
           projects: [
-            { title: "CIO Branding", mediaType: "image", mediaUrl: "/img/CIO.png", description: "Comprehensive development of branding and corporate visual identity for an emerging real estate project focused on commercial warehouses. Creation of logos, isotypes, color palettes, and a brand manual detailing uses and restrictions.", software: ["Adobe Illustrator", "Canva"] },
+            { title: "CIO Branding (Coltebienes)", mediaType: "image", mediaUrl: "/img/CIO.png", description: "Visual identity for an emerging real estate project by Coltebienes focused on commercial warehouses: logo, isotype, color palette and a visual identity guide with uses and restrictions.", software: ["Adobe Illustrator", "Canva"] },
             { title: "Idetecno Branding", mediaType: "image", mediaUrl: "/img/Idetecno.png", description: "Creation of visual identity for a brand in the technology sector. The project encompassed logo and isotype design, selection of color palettes, and standardization of brand applications (correct and incorrect uses).", software: ["Adobe Illustrator", "Canva"] },
             { title: "Freelance E-card", mediaType: "image", mediaUrl: "/img/Moteros.jpg", description: "Design of a digital graphic piece (E-card) under a freelance request to promote a specialized motorcycling event, integrating AI tools into the creative process.", software: ["Gemini", "Canva"] },
             { title: "MIRA E-card", mediaType: "image", mediaUrl: "/img/Agradecimientos.png", description: "Conceptualization and design of a commemorative and thank-you E-card for the political campaign of candidate Clara Aída Villarraga.", software: ["Canva"] },
@@ -156,7 +224,7 @@ const content = {
           ]
         },
         {
-          id: "animaciones", title: "Animations", icon: Film,
+          id: "animaciones", title: "Animation (academic projects)", icon: Film,
           projects: [
             { title: "3D Lipsync", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/1N5-ULUbcX4ezwHp8WhzeyDtakAqukX3l/preview", description: "Development of a complete 'Character Rig', integrating a 3D animation focused on detailed lipsync of the characters.", software: ["Autodesk Maya"] },
             { title: "3D Animation: Basketball", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/17E7TWKmi5IKvxdEvrkh2xGDn7Cwdcj-2/preview", description: "3D animation simulating a character playing basketball. The project focused on detailed analysis and accurate recreation of organic human body movements and interacting objects.", software: ["Autodesk Maya"] },
@@ -167,7 +235,7 @@ const content = {
           ]
         },
         {
-          id: "prototipos-unity", title: "Unity Prototypes", icon: Gamepad2,
+          id: "prototipos-unity", title: "Unity Prototypes (academic)", icon: Gamepad2,
           projects: [
             { title: "Interactive Space Render", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/1pf7LSURh63RF98lkvUEGw0cbOH5rKlct/preview", description: "Design and development of an immersive virtual prototype for an interactive space. Project structured within the Interactive Design degree framework, integrating 3D environments and advanced interaction mechanics on extended platforms.", software: ["Unity", "Spatial", "C#"] },
             { title: "Cardjutsu Game", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/11Xa3c3GFPhFcQoiHN3HxY5OcIoWDHWl6/preview", description: "Development of a Virtual Reality (VR) video game prototype. The project covers the creation of the first level and a playable technical demo, optimized for VR headsets, implementing immersive manipulation and teleportation mechanics.", software: ["Unity", "XR Interaction Toolkit", "C#"] },
@@ -181,7 +249,7 @@ const content = {
         {
           id: "marketing-libre", parentId: "audiovisual", title: "Libre Bra", icon: Briefcase, sharedLayout: true,
           sharedTitle: "Rebranding Audiovisual Campaign",
-          sharedDescription: "Comprehensive audiovisual production for the rebranding campaign of the Libre Bra brand. The project is articulated in three key pieces: a historical documentary video recounting more than 20 years of commercial trajectory, a general promotional spot for the product catalog, and an instructional video demonstrating the correct use of the products. Post-production included video editing, motion graphics, and custom sound design.",
+          sharedDescription: "Audiovisual production for the Libre Bra rebranding and relaunch at Expo Belleza 2025. The project is articulated in three key pieces: a historical documentary video recounting more than 20 years of commercial trajectory, a general promotional spot for the product catalog, and an instructional video demonstrating the correct use of the products. Post-production included video editing, motion graphics, and custom sound design.",
           sharedSoftware: ["Canva", "CapCut", "BandLab"],
           projects: [
             { title: "Historical Video (20 years)", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/12pLNuFFDek27E7GLOKl4lLvhLDX2GnsW/preview" },
@@ -224,24 +292,23 @@ const content = {
     }
   },
   es: {
-    nav: { home: "Inicio", portfolio: "Portafolio", experience: "Experiencia", education: "Formación" },
+    nav: { home: "Inicio", portfolio: "Portafolio", experience: "Experiencia y trayectoria", education: "Formación" },
     hero: {
       greeting: "Hola, soy",
-      portfolioBadge: "Portafolio 2026",
-      expertIn: "Experto en:",
-      moreAboutMe: "Un poco más de mí"
+      portfolioBadge: "Portafolio profesional",
+      expertIn: "Áreas de enfoque:",
+      moreAboutMe: "Liderazgo y comunidad"
     },
     buttons: {
       whatsapp: "WhatsApp",
       email: "Email",
       copied: "¡Copiado!",
       linkedin: "LinkedIn",
-      instagram: "Instagram",
       backToHome: "Volver al inicio",
       backTo: "Volver a",
       explore: "Explorar",
       viewProjects: "Ver proyectos",
-      viewFunctionLetter: "Ver carta de funciones",
+      viewFunctionLetter: "Ver certificado de servicios",
       viewDiploma: "Visualizar diploma",
       viewCertificate: "Visualizar certificado"
     },
@@ -258,77 +325,154 @@ const content = {
       portfolioSubtitle: "Selecciona una de mis áreas de especialidad para explorar los proyectos, estrategias y desarrollos que he llevado a cabo.",
       portfolioSubSubtitle: "Selecciona una de las marcas o rubros específicos para ver el trabajo realizado.",
       footerText: "© 2026 Santiago Mejía Sánchez.",
-      designerRole: "Diseñador de experiencias",
+      designerRole: "Diseñador Interactivo",
       integralProfile: "Perfil Profesional Integral",
-      integralDesc: "Un desglose detallado de mis conocimientos técnicos, manejo de software, gestión estratégica y habilidades humanas."
+      integralDesc: "Lo que sé, las herramientas que uso y las habilidades que aporto a proyectos de estrategia, transformación digital e IA.",
+      academicTag: "Proyecto académico",
+      navPortfolioSub: "Proyectos de estrategia, IA, XR, web y diseño",
+      navExperienceSub: "Trayectoria y logros",
+      navEducationSub: "Educación y certificaciones"
     },
     profileData: {
       profileImage: "/img/Foto.png", 
       name: "Santiago Mejía Sánchez",
-      title: "Arquitecto de experiencias digitales",
+      title: "Estrategia, Transformación Digital e IA",
       contact: { whatsapp: "+57 3157898089", email: "santianchez20@gmail.com", linkedin: "Santiago Mejía Sánchez" },
-      about: "Profesional con enfoque en la conexión de la visión de negocio con el usuario final mediante soluciones 360° interactivas. Apasionado por transformar ideas en productos con impacto humano, tecnológico y comercial.",
-      moreAboutMe: "Soy un joven activo y servicial. Hago parte de la Fundación Internacional María Luisa de Moreno (FIMLM), donde integro el equipo encargado del proceso creativo y desarrollo de contenido audiovisual para redes sociales, trabajando de forma transversal con todos los equipos de creación desde el planteamiento del contenido y la producción de este, hasta la edición y revisión del material final implementando fuertemente desarrollos con Inteligencia Artificial. Además, me desempeño como profesor del campus virtual gratuito que la fundación brinda a nivel internacional.",
+      about: "Diseñador Interactivo y Técnico en Recursos Humanos, enfocado en estrategia y transformación digital. Conecto la visión del negocio con las necesidades de usuarios y afiliados, y la convierto en soluciones con inteligencia artificial que mejoran la operación y la toma de decisiones.",
+      moreAboutMe: "Mi liderazgo empezó antes de mi carrera. Trabajé en ventas desde los 15 años y en 2020, como personero estudiantil de la I.E. Rosalía Suárez, representé a los líderes estudiantiles de Medellín en el acto de posesión con la Alcaldía y gestioné donaciones de equipos tecnológicos y mercados para estudiantes durante la pandemia, lo que me valió un reconocimiento de la Red de Personeros y Líderes Estudiantiles de la Comuna 16. Sigo activo en la vida pública: en 2025 fui candidato al Consejo Municipal de Juventud de Medellín por el Partido MIRA, y soy voluntario de la Fundación Internacional María Luisa de Moreno (FIMLM), donde apoyo la producción audiovisual y fui docente de su campus virtual.",
       highlights: [
-        "Diseño de experiencias inmersivas (XR, apps, web).",
-        "Liderazgo de proyectos con metodologías ágiles y coordinación de grandes equipos.",
-        "Desarrollo técnico de diversos productos digitales.",
-        "Estrategia de contenido digital: producción multimedia y transmedia."
+        "Planeación estratégica y análisis de mercado.",
+        "Transformación digital e IA aplicada a procesos.",
+        "Liderazgo de equipos y gestión de proyectos ágiles.",
+        "Diseño de servicio y experiencia para usuarios y afiliados."
       ],
       skillsGrouped: [
         {
-          title: "Desarrollo Tecnológico e Interactivo", icon: Code, knowledgeLabel: "Conocimientos",
-          knowledge: ["Desarrollo web", "UX/UI", "Programación orientada a objetos", "Universos virtuales", "Proyectos XR"],
-          toolsLabel: "Herramientas & Software", tools: ["Visual Studio", "Node.js", "Git", "Antigravity", "Unity", "Spatial", "XR Interaction toolkit"]
+          title: "Estrategia y Gestión", icon: Briefcase, knowledgeLabel: "Conocimientos",
+          knowledge: ["Planeación estratégica (DOFA, PESTEL)", "Análisis y segmentación de mercado", "Evaluación de modelos de negocio", "Gestión de proyectos ágiles", "Diseño de servicio y experiencia", "Planeación de eventos"],
+          toolsLabel: "Metodologías y herramientas", tools: ["Scrum", "Design Thinking", "Design Sprint", "Parrilla de producción de contenido", "Trello"]
         },
         {
-          title: "Diseño, Audiovisual y Creación 3D", icon: PenTool, knowledgeLabel: "Conocimientos",
-          knowledge: ["Desarrollo gráfico", "Producción audiovisual", "Diseño sonoro", "Edición multimedia", "Modelación y animación 3D"],
-          toolsLabel: "Herramientas & Software", tools: ["Suite de Adobe", "Suite de Affinity", "Canva", "CapCut", "Bandlab", "AutoDesk Maya"]
+          title: "IA y Automatización", icon: Cpu, knowledgeLabel: "Conocimientos",
+          knowledge: ["Hiperautomatización con IA", "Asistentes y agentes de IA", "Ingeniería de prompts", "Transformación digital", "Análisis de procesos"],
+          toolsLabel: "Herramientas & Software", tools: ["Zoho One (CRM, Creator, Desk, SalesIQ y más)", "Google Workspace y Apps Script", "Gemini, ChatGPT y Claude (avanzado)", "Antigravity, Google AI Studio y Google Stitch", "Gemini Notebook, Google Flow y Google Flow Music"]
         },
         {
-          title: "Gestión y Estrategia Empresarial", icon: Briefcase, knowledgeLabel: "Conocimientos",
-          knowledge: ["Estratega digital", "Transformación digital", "Modelos de negocios", "Dirigir proyectos", "Design Thinking", "Design Sprint"],
-          toolsLabel: "Herramientas & Software", tools: ["Zoho One (Alto manejo)", "Google Workspace", "Gemini (Experto)", "Trello"]
+          title: "Diseño, Desarrollo y Multimedia", icon: Code, knowledgeLabel: "Conocimientos",
+          knowledge: ["UX/UI", "Desarrollo web (front-end)", "Programación orientada a objetos", "Proyectos XR y universos virtuales", "Producción audiovisual y gráfica", "Modelado y animación 3D"],
+          toolsLabel: "Herramientas & Software", tools: ["Visual Studio, Node.js y Git", "Unity, Spatial y XR Interaction Toolkit", "Suite Adobe y Suite Affinity", "Canva, CapCut y BandLab", "Autodesk Maya"]
         },
         {
-          title: "Otros Conocimientos", icon: Globe, knowledgeLabel: "Habilidades",
-          knowledge: ["Liderazgo, empatía y mediación", "Visión analítica y adaptabilidad", "Mentalidad de crecimiento", "Comunicación Asertiva", "Solución de problemas", "Creatividad"],
-          toolsLabel: "Idiomas y lenguajes", tools: ["Español (Nativo)", "Inglés (B1 / Oxford)", "Lengua de señas colombiana (Intermedio)"]
+          title: "Habilidades e Idiomas", icon: Globe, knowledgeLabel: "Habilidades",
+          knowledge: ["Liderazgo y desarrollo de equipos", "Pensamiento estratégico y análisis", "Planeación y gestión de proyectos", "Comunicación asertiva y relacionamiento", "Formación y acompañamiento de personas", "Adaptabilidad y mentalidad de crecimiento"],
+          toolsLabel: "Idiomas", tools: ["Español (Nativo)", "Inglés (B1 / Oxford)", "Lengua de señas colombiana (Intermedio)"]
         }
       ],
       experience: [
         {
-          company: "Fenalco Antioquia", period: "Enero 2026 - Julio 2026", role: "Auxiliar de Servicios Digitales",
-          description: "Liderar el proceso integral de transformación digital y adopción estratégica de inteligencia artificial en toda la federación, brindando un soporte transversal a todas las áreas y negocios que la conforman, creando y desarrollando gemas y agentes de inteligencia artificial especializados tanto para cada uno de los distintos roles como para cada área de toda la organización, además de colaborar activamente en el desarrollo de soluciones tecnológicas y operativas internas mediante la suite de Zoho One."
+          tag: "Empleo", company: "Fenalco Antioquia · Gerencia de Tecnología", period: "Julio 2026 - Actualidad", role: "Analista de Transformación Digital e Inteligencia Artificial",
+          description: [
+            "Diseñé y programé el sistema con IA que produce cada semana el Boletín GEFFA Floricultor para la Gerencia de Oriente. Recuperó un producto suspendido, con verificación de hechos y revisión humana, y sin costo de tercerización.",
+            "Segmenté el mercado de Factible: clasifiqué unos 540 códigos CIIU por línea de mercado y organicé más de 1 millón de registros del RUES para la estrategia comercial.",
+            "Desarrollé en Zoho Creator una aplicación de gestión estratégica que digitaliza el análisis de contexto de la federación (DOFA, PESTEL, estrategias y partes interesadas).",
+            "Produje con IA el video promocional de Corre la Voz, la iniciativa de referidos para afiliados.",
+            "Capacito y acompaño a las áreas y negocios de la federación en el uso de IA."
+          ]
         },
         {
-          company: "Bitway Group / ZIU University", period: "Abril 2024 - Noviembre 2025", role: "Líder de Proyectos / Growth Marketing",
-          description: "Liderar el desarrollo de proyectos: planeación y gestión de eventos online, consiguiendo leads convertibles; análisis y estrategia de growth marketing para 5 marcas; y dirección de los equipos de trabajo de marketing digital de 3 marcas, logrando subir la calidad audiovisual y el engagement de los videos.",
-          actionButton: { text: "Ver carta de funciones", link: "/docs/Bitway.pdf" }
+          tag: "Voluntariado", company: "Fundación Internacional María Luisa de Moreno (FIMLM)", period: "Marzo 2026 - Actualidad", role: "Voluntario en producción audiovisual y docente",
+          description: [
+            "Integro el equipo del proceso creativo y la producción de contenido audiovisual para redes sociales, desde la planeación hasta la edición, con apoyo de inteligencia artificial.",
+            "Fui docente del campus virtual gratuito de la fundación en el segundo semestre de 2026."
+          ]
         },
         {
-          company: "Freelance", period: "Junio 2022 - Presente", role: "Consultor de Estrategia Digital y Transformación",
-          description: "Consultoría, asesoría y evaluación de modelos de negocio para una cartera diversa de clientes en los sectores de Bienes Raíces, Partidos Políticos, Ropa Interior y Creadores de Contenido. Lideré proyectos de transformación digital y estrategia de marca para una firma de Asuntos Regulatorios (registros INVIMA/LATAM), optimizando flujos de trabajo internos y mejorando el posicionamiento mediante proyectos inmersivos."
+          tag: "Práctica profesional", company: "Fenalco Antioquia", period: "Enero 2026 - Julio 2026", role: "Auxiliar de Servicios Digitales (Practicante, convenio EAFIT)",
+          description: [
+            "Creé en Zoho SalesIQ el chatbot de soporte de Procrédito, hoy en funcionamiento en su página web, su línea de WhatsApp y su portal de empresas. Atiende a ciudadanos y empresas y capta los datos de las empresas que aún no son clientes y los registra en la base de interesados del CRM.",
+            "Di dos capacitaciones generales en IA a los colaboradores y acompañé a la Dirección Jurídica y a Gestión Humana.",
+            "Identifiqué con la Gerencia de Oriente la necesidad del Boletín Floricultor, y en Procrédito procesos operativos para automatizar.",
+            "Hice la primera versión de la aplicación de gestión estratégica en Zoho Creator."
+          ]
         },
         {
-          company: "Partido MIRA", period: "Junio 2023 - Octubre 2023", role: "Estratega de Campaña Digital",
-          description: "Desarrollar y producir la estrategia de campaña territorial de la JAL enfocada en redes sociales, creando contenido de calidad y aumentando sus seguidores."
+          tag: "Liderazgo social", company: "Partido MIRA · Medellín", period: "2025", role: "Candidato al Consejo Municipal de Juventud",
+          description: [
+            "Organizamos 4 eventos de campaña; estimé y distribuí sus recursos.",
+            "Después de la candidatura dirigí un evento más en mi comuna como líder político activo."
+          ]
+        },
+        {
+          tag: "Inmersión de talento", company: "Forjas Bolívar · Talento EAFIT", period: "Mayo 2024 - Marzo 2025", role: "Inmersión de talento en desarrollo web",
+          description: [
+            "Programa de 400 horas de la Universidad EAFIT con Forjas Bolívar.",
+            "Desarrollé mejoras en su sitio web y levanté los requerimientos de una iniciativa digital."
+          ],
+          actionButton: { text: "Ver certificado", link: "/docs/FB.pdf" }
+        },
+        {
+          tag: "Empleo · medio tiempo", company: "Zion International University – Bitway", period: "Abril 2024 - Noviembre 2025", role: "Líder de Equipos de Marketing Digital",
+          description: [
+            "Como project manager, dirigí a las coordinadoras y los equipos de producción de tres marcas: ZIU, Zion TV y la marca personal de Iván Moreno.",
+            "Hice análisis de mercado y propuse estrategias de negocio, productos y marketing digital para cinco marcas.",
+            "Diseñé e implementé una nueva parrilla de contenidos para ordenar la producción del equipo.",
+            "Planifiqué eventos virtuales: agenda, tiempos y participantes."
+          ],
+          actionButton: { text: "Ver certificado de servicios", link: "/docs/Bitway.pdf" }
+        },
+        {
+          tag: "Voluntariado", company: "Partido MIRA · Medellín", period: "Junio 2023 - Octubre 2023", role: "Voluntario en estrategia digital",
+          description: [
+            "Desarrollé y produje la estrategia territorial en redes sociales para una campaña a la Junta Administradora Local (JAL)."
+          ]
+        },
+        {
+          tag: "Independiente", company: "Consultor Independiente", period: "Junio 2022 - Actualidad", role: "Estrategia Digital y Negocios",
+          description: [
+            "Tutor de IA para la Universidad EAFIT en el programa Estud-IA de la Alcaldía de Medellín (desde diciembre de 2026).",
+            "Diagnóstico de transformación digital y hoja de ruta para RyC Representaciones (2025).",
+            "Producción audiovisual para el relanzamiento de Libre Bra en Expo Belleza 2025.",
+            "Identidad visual para una iniciativa inmobiliaria de Coltebienes (2024)."
+          ]
+        },
+        {
+          tag: "Liderazgo estudiantil", company: "I.E. Rosalía Suárez · Belén, Medellín", period: "2020", role: "Personero estudiantil",
+          description: [
+            "Representé a los líderes estudiantiles de la ciudad con el discurso en el acto de posesión con la Alcaldía de Medellín.",
+            "Durante la pandemia gestioné una donatón de equipos tecnológicos y la entrega de mercados a estudiantes que los necesitaban.",
+            "Recibí un reconocimiento de la Red de Personeros y Líderes Estudiantiles de la Comuna 16."
+          ]
+        },
+        {
+          tag: "Primer empleo", company: "Perfumería Trivia", period: "2017 - 2019", role: "Asesor de ventas",
+          description: [
+            "Atención y venta directa a clientes los fines de semana y en temporadas de fin de año."
+          ]
         }
       ],
       education: [
-        { institution: "Universidad EAFIT", period: "Julio 2021 - Presente", degree: "Diseño Interactivo (9 semestres)", type: "formal", link: "", note: "Prácticas en curso hasta el 21 de julio para la obtención del diploma de pregrado." },
+        { institution: "Universidad EAFIT", period: "Julio 2021 - Diciembre 2026", degree: "Diseñador Interactivo", emphasis: "Énfasis en Diseño de servicio y experiencia", type: "formal", link: "/docs/DiplomaEAFIT.pdf" },
         { institution: "SENA", period: "Marzo 2019 - Mayo 2021", degree: "Técnico en Recursos Humanos", type: "formal", link: "/docs/Tecnica.pdf" },
-        { institution: "CEPLEM", period: "2025", degree: "Curso de Inteligencia Artificial Aplicada", type: "complementary", link: "/docs/IACeplem.pdf" },
-        { institution: "Forjas Bolívar", period: "2024 - 2025", degree: "Pasantías de Desarrollo Web", type: "complementary", link: "/docs/FB.pdf" },
-        { institution: "MinTIC", period: "2024", degree: "Formación en Inteligencia Artificial", type: "complementary", link: "/docs/MintTIC.pdf" },
-        { institution: "FIMLM", period: "2020", degree: "Curso de Despertar Emprendedor", type: "complementary", link: "/docs/DespertarE.pdf" }
+        { institution: "CEPLEM", period: "2025", degree: "Fundamentos básicos de la Inteligencia Artificial Aplicada", type: "complementary", link: "/docs/IACeplem.pdf" },
+        { institution: "Forjas Bolívar · Talento EAFIT", period: "2024 - 2025", degree: "Inmersión de talento, 400 horas (desarrollo web)", type: "complementary", link: "/docs/FB.pdf" },
+        { institution: "MinTIC · Universidad Distrital", period: "2024", degree: "Formación en Inteligencia Artificial (50 horas)", type: "complementary", link: "/docs/MintTIC.pdf" },
+        { institution: "FIMLM", period: "2024", degree: "Curso Despertar Emprendedor (150 horas)", type: "complementary", link: "/docs/DespertarE.pdf" }
       ],
       portfolioCategories: [
         {
+          id: "estrategia-ia", title: "Estrategia, IA y Automatización", icon: Cpu,
+          projects: [
+            { title: "Boletín GEFFA Floricultor", mediaType: "image", mediaUrl: "/img/boletin-geffa.jpg", mediaTop: true, links: [{ text: "Boletín 19 oct 2026", url: "/docs/BoletinGEFFA-2026-10-19.pdf" }, { text: "Boletín 26 oct 2026", url: "/docs/BoletinGEFFA-2026-10-26.pdf" }], description: "Sistema con IA que produce cada semana un boletín de inteligencia de mercados para Fenalco Antioquia y el Grupo de Exportadores de Flores y Floricultores Asociados (GEFFA). Recolecta y filtra las noticias del sector, verifica los hechos contra sus fuentes y deja el boletín listo para revisión humana. Recuperó un producto que estaba suspendido por falta de presupuesto.", software: ["Google Apps Script", "Google Sheets", "Google Alerts", "Gemini"] },
+            { title: "Video Corre la Voz", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/1z2eFfTn39U5CetkjfS4PQHXAYiSk4xv0/preview", description: "Video promocional de 2 minutos y medio, hecho por completo con IA, para Corre la Voz, la iniciativa de referidos de Fenalco Antioquia para los afiliados de sus negocios. Estuvieron a mi cargo la estrategia, el guion y la producción.", software: ["IA generativa"] },
+            { title: "Aplicación de gestión estratégica", mediaType: "text", icon: Briefcase, description: "Aplicación en Zoho Creator que digitaliza el análisis de contexto interno y externo de Fenalco Antioquia: DOFA, PESTEL, directrices estratégicas, estrategias priorizadas con su seguimiento y partes interesadas. Automatiza los registros y el control de cambios. Terminada y pendiente de implementación.", software: ["Zoho Creator"] },
+            { title: "Chatbot de soporte de Procrédito", mediaType: "text", icon: MessageSquare, description: "Chatbot de soporte, hoy en funcionamiento, para Procrédito, uno de los negocios de Fenalco Antioquia. Atiende a ciudadanos y empresas en la página web, la línea de WhatsApp y el portal de empresas. Cuando la empresa aún no es cliente, capta sus datos y los registra en la base de interesados del CRM para que el equipo comercial haga el seguimiento.", software: ["Zoho SalesIQ", "Zoho CRM"] },
+            { title: "Segmentación de mercado – Factible", mediaType: "text", icon: Layers, description: "Clasificación de unos 540 códigos CIIU en las líneas y sublíneas de mercado del negocio, y organización de más de 1 millón de registros del RUES para orientar la estrategia comercial.", software: [] }
+          ]
+        },
+        {
           id: "diseno-grafico", title: "Diseño gráfico", icon: Palette,
           projects: [
-            { title: "Branding CIO", mediaType: "image", mediaUrl: "/img/CIO.png", description: "Desarrollo integral de branding e identidad visual corporativa para un proyecto inmobiliario emergente centrado en bodegas comerciales. Creación de logotipos, isotipos, paleta cromática y manual de marca detallando usos y restricciones.", software: ["Adobe Illustrator", "Canva"] },
+            { title: "Branding CIO (Coltebienes)", mediaType: "image", mediaUrl: "/img/CIO.png", description: "Identidad visual para un proyecto inmobiliario emergente de Coltebienes, centrado en bodegas comerciales: logotipo, isotipo, paleta de color y guía de identidad visual con usos y restricciones.", software: ["Adobe Illustrator", "Canva"] },
             { title: "Branding Idetecno", mediaType: "image", mediaUrl: "/img/Idetecno.png", description: "Creación de identidad visual para una marca del sector tecnológico. El proyecto abarcó el diseño de logotipo, isotipo, selección de paletas de colores y la estandarización de aplicaciones de marca (usos correctos e incorrectos).", software: ["Adobe Illustrator", "Canva"] },
             { title: "E-card Freelance", mediaType: "image", mediaUrl: "/img/Moteros.jpg", description: "Diseño de pieza gráfica digital (E-card) bajo requerimiento freelance para promocionar un evento especializado en motociclismo, integrando herramientas de IA en el proceso creativo.", software: ["Gemini", "Canva"] },
             { title: "E-card MIRA", mediaType: "image", mediaUrl: "/img/Agradecimientos.png", description: "Conceptualización y diseño de E-card conmemorativa y de agradecimiento para la campaña política de la candidata Clara Aída Villarraga.", software: ["Canva"] },
@@ -346,7 +490,7 @@ const content = {
           ]
         },
         {
-          id: "animaciones", title: "Animaciones", icon: Film,
+          id: "animaciones", title: "Animación (proyectos académicos)", icon: Film,
           projects: [
             { title: "Lipsync 3D", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/1N5-ULUbcX4ezwHp8WhzeyDtakAqukX3l/preview", description: "Desarrollo de un 'Character Rig' completo, integrando una animación 3D enfocada en la sincronización labial (lipsync) detallada de los personajes.", software: ["Autodesk Maya"] },
             { title: "Animación 3D: Baloncesto", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/17E7TWKmi5IKvxdEvrkh2xGDn7Cwdcj-2/preview", description: "Animación 3D que simula a un personaje jugando baloncesto. El proyecto se centró en el análisis detallado y la recreación precisa de los movimientos orgánicos del cuerpo humano y de los objetos interactuantes.", software: ["Autodesk Maya"] },
@@ -357,7 +501,7 @@ const content = {
           ]
         },
         {
-          id: "prototipos-unity", title: "Prototipos Unity", icon: Gamepad2,
+          id: "prototipos-unity", title: "Prototipos Unity (académicos)", icon: Gamepad2,
           projects: [
             { title: "Render de espacio interactivo", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/1pf7LSURh63RF98lkvUEGw0cbOH5rKlct/preview", description: "Diseño y desarrollo de un prototipo virtual inmersivo para un espacio interactivo. Proyecto estructurado dentro del marco de la carrera de Diseño Interactivo, integrando entornos tridimensionales y mecánicas de interacción avanzadas en plataformas extendidas.", software: ["Unity", "Spatial", "C#"] },
             { title: "Juego Cardjutsu", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/11Xa3c3GFPhFcQoiHN3HxY5OcIoWDHWl6/preview", description: "Desarrollo de un prototipo de videojuego en Realidad Virtual (VR). El proyecto abarca la creación del primer nivel y una demo técnica jugable, optimizada para visores VR, implementando mecánicas de manipulación y teletransporte inmersivo.", software: ["Unity", "XR Interaction Toolkit", "C#"] },
@@ -371,7 +515,7 @@ const content = {
         {
           id: "marketing-libre", parentId: "audiovisual", title: "Libre Bra", icon: Briefcase, sharedLayout: true,
           sharedTitle: "Campaña Audiovisual de Rebranding",
-          sharedDescription: "Producción audiovisual integral para la campaña de rebranding de la marca Libre Bra. El proyecto se articula en tres piezas clave: un video histórico documental que relata más de 20 años de trayectoria comercial, un spot publicitario general del catálogo de productos, y un video instructivo específico detallando el uso correcto de los productos. La postproducción incluyó edición de video, motion graphics y diseño sonoro a medida.",
+          sharedDescription: "Producción audiovisual para el rebranding y relanzamiento de Libre Bra en Expo Belleza 2025. El proyecto se articula en tres piezas clave: un video histórico documental que relata más de 20 años de trayectoria comercial, un spot publicitario general del catálogo de productos, y un video instructivo específico detallando el uso correcto de los productos. La postproducción incluyó edición de video, motion graphics y diseño sonoro a medida.",
           sharedSoftware: ["Canva", "CapCut", "BandLab"],
           projects: [
             { title: "Video Histórico (20 años)", mediaType: "video", mediaUrl: "https://drive.google.com/file/d/12pLNuFFDek27E7GLOKl4lLvhLDX2GnsW/preview" },
@@ -500,14 +644,14 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
              ) : (
                <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/80 z-0">
                  <User className="w-16 h-16 text-cyan-500/20 group-hover:scale-110 transition-transform duration-500 mb-3" />
-                 <span className="text-[10px] font-inter text-gray-500 uppercase tracking-widest text-center px-4">Espacio para Fotografía</span>
+                 <span className="text-[10px] font-inter text-gray-400 uppercase tracking-widest text-center px-4">Espacio para Fotografía</span>
                  <span className="text-[9px] font-inter text-gray-600 mt-1">861 x 983 px</span>
                </div>
              )}
           </div>
 
           {/* Botones de contacto proporcionales y compactos */}
-          <div className="grid grid-cols-4 gap-2 w-full font-inter font-medium">
+          <div className="grid grid-cols-3 gap-2 w-full font-inter font-medium">
             <a href={`https://wa.me/${profileData.contact.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl bg-white/5 hover:bg-indigo-500/10 border border-white/10 hover:border-indigo-500/50 text-white transition-all group shadow-lg hover:shadow-indigo-500/20 text-center">
               <WhatsAppIcon className="w-5 h-5 group-hover:text-indigo-400 transition-colors" />
               <span className="text-[8px] sm:text-[10px] uppercase tracking-wider w-full truncate px-1">{t.buttons.whatsapp}</span>
@@ -519,10 +663,6 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
             <a href="https://www.linkedin.com/in/santiago-mejía-sánchez-0a63162bb" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl bg-white/5 hover:bg-indigo-500/10 border border-white/10 hover:border-indigo-500/50 text-white transition-all group shadow-lg hover:shadow-indigo-500/20 text-center">
               <LinkedinIcon className="w-5 h-5 group-hover:text-indigo-400 transition-colors" />
               <span className="text-[8px] sm:text-[10px] uppercase tracking-wider w-full truncate px-1">{t.buttons.linkedin}</span>
-            </a>
-            <a href="https://www.instagram.com/smejias02?igsh=MTZjZTh5ZDJ4aGhjbg==" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center justify-center gap-1.5 py-3 px-1 rounded-xl bg-white/5 hover:bg-indigo-500/10 border border-white/10 hover:border-indigo-500/50 text-white transition-all group shadow-lg hover:shadow-indigo-500/20 text-center">
-              <InstagramIcon className="w-5 h-5 group-hover:text-indigo-400 transition-colors" />
-              <span className="text-[8px] sm:text-[10px] uppercase tracking-wider w-full truncate px-1">{t.buttons.instagram}</span>
             </a>
           </div>
         </div>
@@ -574,7 +714,7 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
         <NavCard 
           title={t.nav.portfolio} 
-          subtitle={t.nav.home === "Home" ? "XR, Web & Design Projects" : "Proyectos XR, Web & Diseño"}
+          subtitle={t.ui.navPortfolioSub}
           icon={MonitorPlay}
           color="from-cyan-500/20 to-blue-500/20"
           borderColor="hover:border-cyan-400/50"
@@ -583,7 +723,7 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
         />
         <NavCard 
           title={t.nav.experience} 
-          subtitle={t.nav.home === "Home" ? "Trajectory and achievements" : "Trayectoria y logros"}
+          subtitle={t.ui.navExperienceSub}
           icon={Briefcase}
           color="from-indigo-500/20 to-purple-500/20"
           borderColor="hover:border-indigo-400/50"
@@ -592,7 +732,7 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
         />
         <NavCard 
           title={t.nav.education} 
-          subtitle={t.nav.home === "Home" ? "Education and certifications" : "Educación y certificaciones"}
+          subtitle={t.ui.navEducationSub}
           icon={GraduationCap}
           color="from-emerald-500/20 to-teal-500/20"
           borderColor="hover:border-emerald-400/50"
@@ -625,7 +765,7 @@ const HomeView = ({ setView, onCopyEmail, emailCopied, t }) => {
                     <h4 className="text-base xl:text-lg font-montserrat font-bold text-white leading-tight">{group.title}</h4>
                   </div>
                   <div className="flex flex-col flex-grow">
-                    <div className="h-[14.5rem] lg:h-[16rem] xl:h-[14.5rem] shrink-0 flex flex-col">
+                    <div className="min-h-[14.5rem] lg:min-h-[18rem] xl:min-h-[16.5rem] shrink-0 flex flex-col">
                       {group.knowledge && group.knowledge.length > 0 && (
                         <div>
                           <h5 className="text-[10px] font-montserrat font-extrabold text-teal-400 uppercase tracking-widest mb-3">
@@ -683,23 +823,37 @@ const ExperienceView = ({ setView, onOpenPdf, t }) => (
           <div className="absolute left-0 md:left-1/2 top-0 bottom-[-3rem] w-px bg-gradient-to-b from-indigo-500 via-indigo-500/30 to-transparent md:-translate-x-1/2" />
           <div className="absolute left-[-5px] md:left-1/2 top-6 w-3 h-3 rounded-full bg-indigo-400 shadow-[0_0_15px_rgba(129,140,248,1)] border-2 border-slate-950 md:-translate-x-[6px] group-hover:scale-150 transition-transform duration-300" />
 
-          <div className={`md:w-1/2 ${idx % 2 === 0 ? 'md:pr-16 md:text-right' : 'md:pl-16 md:ml-auto'}`}>
+          <div className={`md:w-1/2 ${idx % 2 === 0 ? 'md:pr-16' : 'md:pl-16 md:ml-auto'}`}>
             <div className="bg-slate-900/40 border border-white/5 p-8 rounded-3xl backdrop-blur-sm hover:border-indigo-500/40 transition-all duration-300 group-hover:bg-slate-800/60 group-hover:-translate-y-1 shadow-lg">
-              <div className={`flex items-center gap-2 mb-3 ${idx % 2 === 0 ? 'md:justify-end' : 'justify-start'}`}>
+              {exp.tag && (
+                <span className="inline-block mb-4 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-montserrat font-bold tracking-widest uppercase">{exp.tag}</span>
+              )}
+              <div className="flex items-center gap-2 mb-3">
                 <Calendar className="w-4 h-4 text-indigo-400" />
                 <span className="text-indigo-400 font-montserrat font-bold text-sm tracking-widest uppercase">{exp.period}</span>
               </div>
               <h3 className="text-2xl font-montserrat font-extrabold text-white mb-2">{exp.role}</h3>
-              <div className={`flex items-center gap-2 mb-6 ${idx % 2 === 0 ? 'md:justify-end' : 'justify-start'}`}>
-                <MapPin className="w-4 h-4 text-gray-500" />
+              <div className="flex items-center gap-2 mb-6">
+                <MapPin className="w-4 h-4 text-gray-400" />
                 <h4 className="text-md font-medium text-gray-400 uppercase tracking-wide">{exp.company}</h4>
               </div>
-              <p className="text-gray-300 leading-relaxed text-sm md:text-base border-t border-white/10 pt-4">
-                {exp.description}
-              </p>
+              {Array.isArray(exp.description) ? (
+                <ul className="space-y-3 border-t border-white/10 pt-4">
+                  {exp.description.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-gray-300 leading-relaxed text-sm md:text-base">
+                      <ChevronRight className="w-4 h-4 text-indigo-400 shrink-0 mt-1" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-gray-300 leading-relaxed text-sm md:text-base border-t border-white/10 pt-4">
+                  {exp.description}
+                </p>
+              )}
               
               {exp.actionButton && (
-                <div className={`flex ${idx % 2 === 0 ? 'md:justify-end' : 'justify-start'}`}>
+                <div className="flex">
                   <button onClick={() => onOpenPdf(exp.actionButton.link, `${t.buttons.viewFunctionLetter} - ${exp.company}`)} className="inline-flex items-center gap-2 mt-6 text-xs font-montserrat font-bold text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 transition-colors uppercase tracking-widest border border-indigo-500/30 hover:border-indigo-400 px-4 py-2.5 rounded-lg w-fit">
                     {exp.actionButton.text} <ExternalLink className="w-3 h-3" />
                   </button>
@@ -726,22 +880,26 @@ const EducationView = ({ setView, onOpenPdf, t }) => (
           {t.profileData.education.filter(e => e.type === 'formal').map((edu, idx) => (
             <div key={idx} className="p-8 rounded-3xl bg-slate-900/40 border border-teal-900/30 hover:border-teal-500/50 transition-all duration-300 hover:-translate-y-1 group flex flex-col">
               <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-4">
-                <h4 className="text-xl font-montserrat font-bold text-white group-hover:text-teal-300 transition-colors">{edu.degree}</h4>
+                <div>
+                  <h4 className="text-xl font-montserrat font-bold text-white group-hover:text-teal-300 transition-colors">{edu.degree}</h4>
+                  {edu.emphasis && <p className="text-sm text-teal-300/80 font-inter mt-1">{edu.emphasis}</p>}
+                </div>
                 <span className="inline-block px-3 py-1 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-bold tracking-widest uppercase whitespace-nowrap">
                   {edu.period}
                 </span>
               </div>
               <p className="text-gray-400 flex items-center gap-2 mb-6"><MapPin className="w-4 h-4"/>{edu.institution}</p>
               
-              {/* LÓGICA DE BADGE vs BOTÓN (Caso Diploma EAFIT) */}
-              {edu.link ? (
+              {/* Nota (énfasis, grado) y botón del diploma pueden mostrarse juntos */}
+              {edu.note && (
+                <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-montserrat font-bold text-gray-400 bg-white/5 px-4 py-2.5 rounded-lg w-fit mb-4 border border-white/10">
+                  {edu.note}
+                </span>
+              )}
+              {edu.link && (
                 <button onClick={() => onOpenPdf(edu.link, `Diploma - ${edu.degree}`)} className="inline-flex items-center gap-2 text-xs font-montserrat font-bold text-teal-400 hover:text-teal-300 hover:bg-teal-500/10 transition-colors uppercase tracking-widest border border-teal-500/30 hover:border-teal-400 px-4 py-2.5 rounded-lg w-fit mt-auto">
                   {t.buttons.viewDiploma} <ExternalLink className="w-3 h-3" />
                 </button>
-              ) : (
-                <span className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-montserrat font-bold text-gray-400 bg-white/5 px-4 py-2.5 rounded-lg w-fit mt-auto border border-white/10">
-                  {edu.note}
-                </span>
               )}
 
             </div>
@@ -760,7 +918,7 @@ const EducationView = ({ setView, onOpenPdf, t }) => (
                 <h4 className="text-base font-montserrat font-bold text-gray-200 mb-3 leading-snug group-hover:text-indigo-300 transition-colors">{edu.degree}</h4>
                 <p className="text-indigo-400 text-sm font-medium">{edu.institution}</p>
               </div>
-              <span className="text-gray-500 text-xs font-montserrat font-bold mt-5 block tracking-widest uppercase mb-5">{edu.period}</span>
+              <span className="text-gray-400 text-xs font-montserrat font-bold mt-5 block tracking-widest uppercase mb-5">{edu.period}</span>
               <button onClick={() => onOpenPdf(edu.link, `Certificado - ${edu.degree}`)} className="inline-flex items-center gap-2 text-[10px] font-montserrat font-bold text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 transition-colors uppercase tracking-widest border border-indigo-500/30 hover:border-indigo-400 px-3 py-2 rounded-lg w-fit mt-auto">
                 {t.buttons.viewCertificate} <ExternalLink className="w-3 h-3" />
               </button>
@@ -781,7 +939,7 @@ const PortfolioView = ({ setView, t }) => {
         {t.ui.portfolioSubtitle}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {t.profileData.portfolioCategories.map((cat) => {
           const Icon = cat.icon;
           return (
@@ -794,7 +952,7 @@ const PortfolioView = ({ setView, t }) => {
                 <Icon className="w-10 h-10" />
               </div>
               <h3 className="text-lg xl:text-xl font-montserrat font-bold text-white mb-6 leading-tight">{cat.title}</h3>
-              <div className="mt-auto inline-flex items-center gap-2 text-xs font-montserrat font-extrabold uppercase tracking-widest text-gray-500 group-hover:text-cyan-400 transition-colors">
+              <div className="mt-auto inline-flex items-center gap-2 text-xs font-montserrat font-extrabold uppercase tracking-widest text-gray-400 group-hover:text-cyan-400 transition-colors">
                 {t.buttons.explore} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </button>
@@ -829,7 +987,7 @@ const CategoryDetailView = ({ setView, categoryId, t, onOpenImage }) => {
                   <OptIcon className="w-10 h-10" />
                 </div>
                 <h3 className="text-lg xl:text-xl font-montserrat font-bold text-white mb-6 leading-tight">{opt.title}</h3>
-                <div className="mt-auto inline-flex items-center gap-2 text-xs font-montserrat font-extrabold uppercase tracking-widest text-gray-500 group-hover:text-cyan-400 transition-colors">
+                <div className="mt-auto inline-flex items-center gap-2 text-xs font-montserrat font-extrabold uppercase tracking-widest text-gray-400 group-hover:text-cyan-400 transition-colors">
                   {t.buttons.viewProjects} <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </button>
@@ -845,21 +1003,26 @@ const CategoryDetailView = ({ setView, categoryId, t, onOpenImage }) => {
       <SectionHeader title={category?.title || "Proyectos"} icon={Icon} onBack={() => setView('portfolio')} backText={`${t.buttons.backTo} ${t.nav.portfolio}`} t={t} />
       
       {category?.projects && category.projects.length > 0 ? (
+        <>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {category.projects.map((project, idx) => (
+          {category.projects.filter(p => p.mediaType !== 'text').map((project, idx) => (
             <div key={idx} className="bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden flex flex-col hover:border-cyan-500/30 transition-all shadow-lg group">
               <div className="w-full aspect-video bg-slate-950 relative border-b border-white/5 flex items-center justify-center overflow-hidden group/media">
                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent z-10 opacity-80 pointer-events-none" />
                  
-                 {!project.mediaUrl ? (
+                 {project.mediaType === 'icon' ? (
+                   <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-cyan-500/15 via-slate-900 to-indigo-500/20 z-0">
+                     {project.icon && <project.icon className="w-20 h-20 text-cyan-400/70 group-hover:scale-110 transition-transform duration-500" />}
+                   </div>
+                 ) : !project.mediaUrl ? (
                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-0">
                      <Box className="w-12 h-12 text-cyan-500/20 group-hover:scale-110 transition-transform duration-500 mb-3" />
-                     <span className="text-[10px] font-inter text-gray-500 uppercase tracking-widest">{t.ui.pendingMaterial}</span>
+                     <span className="text-[10px] font-inter text-gray-400 uppercase tracking-widest">{t.ui.pendingMaterial}</span>
                    </div>
                  ) : (
                    <>
                      {project.mediaType === 'image' && (
-                        <img onClick={() => onOpenImage(project.mediaUrl, project.title)} src={project.mediaUrl} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 relative z-0 cursor-pointer" />
+                        <img onClick={() => onOpenImage(project.mediaUrl, project.title)} src={project.mediaUrl} alt={project.title} className={`w-full h-full object-cover ${project.mediaTop ? 'object-top' : ''} group-hover:scale-105 transition-transform duration-700 relative z-0 cursor-pointer`} />
                      )}
                      {project.mediaType === 'video' && (
                         <iframe src={project.mediaUrl} className="w-full h-full border-0 absolute inset-0 z-0" allow="autoplay; encrypted-media" allowFullScreen title={project.title}></iframe>
@@ -877,18 +1040,44 @@ const CategoryDetailView = ({ setView, categoryId, t, onOpenImage }) => {
               <div className="p-8 flex flex-col flex-grow font-inter">
                 <h4 className="text-2xl font-montserrat font-bold text-white mb-3">{project.title}</h4>
                 <p className="text-gray-400 text-sm mb-6 leading-relaxed flex-grow">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-white/5">
-                   <span className="text-[10px] text-gray-500 font-montserrat font-extrabold uppercase tracking-widest w-full mb-1">{t.ui.softwareUsed}</span>
+                {project.links?.length > 0 && <div className="flex flex-wrap gap-3 mb-6">
+                   {project.links.map(link => (
+                     <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-semibold rounded-lg hover:bg-cyan-500/20 transition-colors">
+                       {link.text} <ExternalLink className="w-3 h-3" />
+                     </a>
+                   ))}
+                </div>}
+                {project.software?.length > 0 && <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-white/5">
+                   <span className="text-[10px] text-gray-400 font-montserrat font-extrabold uppercase tracking-widest w-full mb-1">{t.ui.softwareUsed}</span>
                    {project.software.map(soft => (
                      <span key={soft} className="px-3 py-1.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs rounded-lg font-medium">
                        {soft}
                      </span>
                    ))}
-                </div>
+                </div>}
               </div>
             </div>
           ))}
         </div>
+        {category.projects.some(p => p.mediaType === 'text') && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+            {category.projects.filter(p => p.mediaType === 'text').map((project, idx) => (
+              <div key={idx} className="bg-slate-900/40 border border-white/5 rounded-3xl p-7 flex flex-col hover:border-cyan-500/30 transition-all shadow-lg font-inter">
+                <div className="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-5">
+                  {project.icon && <project.icon className="w-5 h-5 text-cyan-400" />}
+                </div>
+                <h4 className="text-lg font-montserrat font-bold text-white mb-3">{project.title}</h4>
+                <p className="text-gray-400 text-sm mb-5 leading-relaxed flex-grow">{project.description}</p>
+                {project.software?.length > 0 && <div className="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                  {project.software.map(soft => (
+                    <span key={soft} className="px-3 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs rounded-lg font-medium">{soft}</span>
+                  ))}
+                </div>}
+              </div>
+            ))}
+          </div>
+        )}
+        </>
       ) : (
         <div className="flex flex-col items-center justify-center py-24 text-center border border-dashed border-white/10 rounded-3xl bg-white/5 mt-10">
           <Icon className="w-16 h-16 text-cyan-500/30 mb-6" />
@@ -899,7 +1088,7 @@ const CategoryDetailView = ({ setView, categoryId, t, onOpenImage }) => {
   );
 };
 
-const SubcategoryDetailView = ({ setView, subcategoryId, t }) => {
+const SubcategoryDetailView = ({ setView, subcategoryId, t, onOpenImage }) => {
   const subcategory = t.profileData.portfolioSubCategories.find(c => c.id === subcategoryId);
   const parentCategory = t.profileData.portfolioCategories.find(c => c.id === subcategory?.parentId);
   const Icon = subcategory?.icon || Box;
@@ -930,7 +1119,7 @@ const SubcategoryDetailView = ({ setView, subcategoryId, t }) => {
                     {!project.mediaUrl ? (
                       <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-0">
                         <Box className="w-8 h-8 text-cyan-500/20 group-hover:scale-110 transition-transform duration-500 mb-2" />
-                        <span className="text-[9px] font-inter text-gray-500 uppercase tracking-widest text-center px-2">{t.ui.pendingMaterial}</span>
+                        <span className="text-[9px] font-inter text-gray-400 uppercase tracking-widest text-center px-2">{t.ui.pendingMaterial}</span>
                       </div>
                     ) : (
                       <>
@@ -954,7 +1143,7 @@ const SubcategoryDetailView = ({ setView, subcategoryId, t }) => {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-6 border-t border-white/10">
-               <span className="text-[10px] text-gray-500 font-montserrat font-extrabold uppercase tracking-widest w-full mb-1">{t.ui.softwareCampaign}</span>
+               <span className="text-[10px] text-gray-400 font-montserrat font-extrabold uppercase tracking-widest w-full mb-1">{t.ui.softwareCampaign}</span>
                {subcategory.sharedSoftware.map(soft => (
                  <span key={soft} className="px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs rounded-xl font-bold tracking-wide">
                    {soft}
@@ -972,7 +1161,7 @@ const SubcategoryDetailView = ({ setView, subcategoryId, t }) => {
                    {!project.mediaUrl ? (
                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-0">
                        <Box className="w-12 h-12 text-cyan-500/20 group-hover:scale-110 transition-transform duration-500 mb-3" />
-                       <span className="text-[10px] font-inter text-gray-500 uppercase tracking-widest">{t.ui.pendingMaterial}</span>
+                       <span className="text-[10px] font-inter text-gray-400 uppercase tracking-widest">{t.ui.pendingMaterial}</span>
                      </div>
                    ) : (
                      <>
@@ -996,7 +1185,7 @@ const SubcategoryDetailView = ({ setView, subcategoryId, t }) => {
                   <h4 className="text-2xl font-montserrat font-bold text-white mb-3">{project.title}</h4>
                   <p className="text-gray-400 text-sm mb-6 leading-relaxed flex-grow">{project.description}</p>
                   <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-white/5">
-                     <span className="text-[10px] text-gray-500 font-montserrat font-extrabold uppercase tracking-widest w-full mb-1">{t.ui.softwareUsed}</span>
+                     <span className="text-[10px] text-gray-400 font-montserrat font-extrabold uppercase tracking-widest w-full mb-1">{t.ui.softwareUsed}</span>
                      {project.software.map(soft => (
                        <span key={soft} className="px-3 py-1.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs rounded-lg font-medium">
                          {soft}
@@ -1025,7 +1214,7 @@ export default function App() {
   const [currentView, setCurrentView] = useState('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
-  const [language, setLanguage] = useState('en'); // Estado de idioma, por defecto Inglés
+  const [language, setLanguage] = useState(() => (typeof navigator !== 'undefined' && navigator.language && !navigator.language.toLowerCase().startsWith('es') ? 'en' : 'es')); // Español por defecto; inglés si el navegador no está en español
   
   // Objeto de traducciones actual
   const t = content[language];
@@ -1069,6 +1258,10 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentView]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 font-inter selection:bg-cyan-500/30">
@@ -1194,22 +1387,19 @@ export default function App() {
         {currentView === 'education' && <EducationView setView={setCurrentView} onOpenPdf={handleOpenPdf} t={t} />}
       </main>
 
-      <footer className="relative z-20 border-t border-white/5 bg-slate-950 py-10 text-center text-gray-500 text-xs font-montserrat tracking-widest uppercase">
+      <footer className="relative z-20 border-t border-white/5 bg-slate-950 py-10 text-center text-gray-400 text-xs font-montserrat tracking-widest uppercase">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between px-6 gap-6">
           <p>{t.ui.footerText}</p>
           
           <div className="flex items-center gap-6">
-            <a href={`https://wa.me/${t.profileData.contact.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-gray-500 hover:text-cyan-400 hover:scale-110 transition-all duration-300">
+            <a href={`https://wa.me/${t.profileData.contact.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300">
               <WhatsAppIcon className="w-5 h-5" />
             </a>
-            <button onClick={handleCopyEmail} aria-label={t.buttons.email} className="text-gray-500 hover:text-cyan-400 hover:scale-110 transition-all duration-300">
+            <button onClick={handleCopyEmail} aria-label={t.buttons.email} className="text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300">
               <Mail className="w-5 h-5" />
             </button>
-            <a href="https://www.linkedin.com/in/santiago-mejía-sánchez-0a63162bb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-500 hover:text-cyan-400 hover:scale-110 transition-all duration-300">
+            <a href="https://www.linkedin.com/in/santiago-mejía-sánchez-0a63162bb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300">
               <LinkedinIcon className="w-5 h-5" />
-            </a>
-            <a href="https://www.instagram.com/smejias02?igsh=MTZjZTh5ZDJ4aGhjbg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-gray-500 hover:text-cyan-400 hover:scale-110 transition-all duration-300">
-              <InstagramIcon className="w-5 h-5" />
             </a>
           </div>
         </div>
